@@ -13,6 +13,10 @@ from app.printer import print_results
     "pr_reviews",
     "print_time",
     "expected_output"], [
+        ({"TEST-10": ({"Testing"}, 300)}, {}, False, "* TEST-10 - Testing"),
+        ({"TEST-10": ({"Testing"}, 300)}, {}, True, "* TEST-10 - Testing - 5m"),
+        ({}, {}, False, ""),
+        ({}, {"TEST-20": 300}, False, "PR Review(s):\n* TEST-20"),
         (
             {
                 "TEST-10": ({"Debugging", "Testing"}, 5 * 60 * 60), # 5h
